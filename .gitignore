@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cache/
+vendor/webview2/
+*.log
+*.pem
+.env*

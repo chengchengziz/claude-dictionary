@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "生词本 · 划词助手",
+  "short_name": "生词本",
+  "version": "1.2.1",
+  "description": "在网页上选中英文单词或短语即可查词、看语境释义，一键加入桌面版生词本；正在学的词和语块在网页上再出现时会标出来（需要同时运行生词本 ClaudeDictionary）。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxxwbhyyezK12WX0ClljqeGp9RB7j3Vh3PnAfFlzGW3w0e+WkudYGoIgu4RZPw/8SAFqSaQXOBaBxku7iN6ezDJyHK9dMc/vcJhzmq5XRPxn/OY+I0XjFRtwwdi121rjQzlFF5X+xTlGAhS7SHfiqz8ho56TemJbxnDg5Be606+DNN+mZDNe1aNmuggPBVk79Jq0WH2StJrAqzZDvA0FYlOQbrGL2mmfLWs/JkOpkXQwm+qNG8mTikJxUdNAeZC56mPzKa//4DEL9htRH61WM0dgPBeJU7OHCUqEvdFdMl4sasZAVvKikFqHk3E7CJ0ZeZHp2m4rwaVoaECnWzCTeWQIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "生词本",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "tts"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "chunk-match.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true,
+      "css": [
+        "highlight.css"
+      ]
+    }
+  ]
+}

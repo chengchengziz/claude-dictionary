@@ -1,0 +1,157 @@
+html,
+body {
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.popup {
+  border: 1px solid var(--border);
+  min-height: 60px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.drag {
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.no-drag,
+.drag button,
+.drag a,
+.drag input {
+  -webkit-app-region: no-drag;
+}
+
+.head .title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.head .word {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.head .actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  align-self: flex-start;
+}
+
+.body {
+  padding: 10px 14px 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.body .zh div {
+  margin: 1px 0;
+  font-size: 14px;
+}
+
+.body .en-def {
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.body .note {
+  margin-bottom: 6px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.body .ctx {
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--border-strong);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.body .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.ai-block {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font-size: 13.5px;
+}
+
+.ai-block .ai-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ai-block .err {
+  color: var(--danger);
+}
+
+.source {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.source.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.tok {
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.tok:hover {
+  background: var(--mark);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.in-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mastered);
+  font-size: 13px;
+  font-weight: 600;
+}

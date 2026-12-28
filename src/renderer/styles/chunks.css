@@ -1,0 +1,568 @@
+/* ===== 语块：高亮、复习卡片、陪练、故事、列表 ===== */
+mark.chunk {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 3px 3px 0 0;
+  padding: 0 2px;
+}
+
+mark.chunk b {
+  font-weight: 650;
+}
+
+.chip.chunk-chip {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.cell-word .w .chip {
+  margin-left: 4px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 11px;
+}
+
+.pattern {
+  color: var(--text-3);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+.ctx-kind {
+  margin-top: 6px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* 单词卡片背面 / 单词详情里的语块 */
+.word-chunks {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.wc-title {
+  margin-bottom: 6px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.wc-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  width: 100%;
+  padding: 7px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.wc-item:last-of-type {
+  border-bottom: none;
+}
+
+.wc-item.link {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  padding: 7px 6px;
+}
+
+.wc-item.link:hover {
+  background: var(--surface-2);
+}
+
+.wc-text {
+  font-weight: 650;
+  font-size: 14.5px;
+}
+
+.wc-ex {
+  flex-basis: 100%;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* 语块复习卡片 */
+.chunk-card {
+  text-align: left;
+}
+
+.stage-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.chip.stage-meet {
+  color: var(--new);
+  background: var(--new-soft);
+  font-weight: 600;
+}
+
+.chip.stage-use {
+  color: var(--learning);
+  background: var(--learning-soft);
+  font-weight: 600;
+}
+
+.chip.stage-say {
+  color: var(--mastered);
+  background: var(--mastered-soft);
+  font-weight: 600;
+}
+
+.meet-sentence {
+  font-family: var(--font-en);
+  font-size: 23px;
+  line-height: 1.6;
+  max-width: 680px;
+}
+
+.meet-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.meet-tools .ctx-kind {
+  margin: 0 0 0 4px;
+}
+
+.meet-tools .kbd {
+  margin-left: 2px;
+}
+
+.meet-q {
+  margin-top: 22px;
+  color: var(--text-2);
+}
+
+.situation {
+  font-family: var(--font-en);
+  font-size: 20px;
+  line-height: 1.55;
+  max-width: 680px;
+}
+
+.use-hint {
+  margin: 16px 0 12px;
+  color: var(--text-2);
+}
+
+.use-hint b {
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+
+.use textarea {
+  max-width: 680px;
+}
+
+.say-q {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.say-q b {
+  font-size: 22px;
+}
+
+.chunk-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.chunk-text {
+  font-family: var(--font-en);
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.chunk-meaning {
+  margin-top: 6px;
+}
+
+.en-mean {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.usage {
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.zh-hint {
+  position: relative;
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.zh-hint:not(.shown) {
+  min-width: 150px;
+  background: var(--surface-2);
+}
+
+.zh-hint:not(.shown) > div {
+  filter: blur(7px);
+  opacity: 0.35;
+  user-select: none;
+}
+
+.zh-hint:not(.shown):hover {
+  background: var(--surface-3);
+}
+
+.zh-hint-tip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sentence {
+  margin: 4px 0;
+  line-height: 1.6;
+}
+
+.sentence.big {
+  font-family: var(--font-en);
+  font-size: 19px;
+}
+
+.sentence .icon-btn {
+  vertical-align: -6px;
+}
+
+.sentence-zh .zh-hint {
+  font-size: 13.5px;
+}
+
+.shadow-tip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.more-ctx {
+  margin-top: 14px;
+}
+
+.more-ctx .lbl,
+.model .lbl,
+.yours .lbl,
+.natural .lbl {
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.more-ctx .sentence {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.model {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.yours {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--text-2);
+}
+
+/* 用它说说你自己 */
+.coach-open {
+  margin-top: 14px;
+}
+
+.coach {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.coach.compact {
+  margin-top: 0;
+}
+
+.coach-q {
+  margin-bottom: 8px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.coach-input {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.coach-input textarea {
+  flex: 1;
+  min-height: 58px;
+  resize: vertical;
+  background: var(--surface);
+}
+
+.coach-res {
+  margin-top: 12px;
+}
+
+.bubble {
+  display: inline-block;
+  max-width: 90%;
+  padding: 8px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.natural {
+  margin: 10px 0;
+}
+
+.natural .en {
+  font-size: 15.5px;
+}
+
+.ok-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mastered);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* 读故事 */
+.story-card {
+  margin-top: 18px;
+  padding: 18px 20px;
+}
+
+.story-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.story-make {
+  margin-top: 12px;
+}
+
+.story-chunks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.story-chunks .chip {
+  border: none;
+  cursor: default;
+}
+
+.story-foot .story-chunks .chip {
+  cursor: pointer;
+}
+
+.chip.on {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.story-list {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.story-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 4px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.story-item:last-child {
+  border-bottom: none;
+}
+
+.story-item:hover {
+  background: var(--surface-2);
+}
+
+.story-item .t {
+  font-weight: 600;
+}
+
+.story-view {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.story-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.story-body {
+  padding: 26px 32px;
+  font-family: var(--font-en);
+  font-size: 18px;
+  line-height: 1.85;
+}
+
+.story-body p {
+  margin: 0 0 14px;
+}
+
+.story-body p:last-child {
+  margin-bottom: 0;
+}
+
+.story-sent.reading {
+  background: color-mix(in srgb, var(--mark) 70%, transparent);
+  border-radius: 4px;
+}
+
+.story-chunk {
+  padding: 0 2px;
+  border: none;
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 3px 3px 0 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.story-chunk.on,
+.story-chunk:hover {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.story-pop {
+  margin-top: 12px;
+  padding: 12px 16px;
+}
+
+.story-foot {
+  margin-top: 16px;
+}
+
+/* 语块列表 */
+.chunk-intro {
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+
+.chunk-intro h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.chunk-intro p {
+  margin: 0 0 8px;
+}
+
+.chunk-intro ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+
+.addbar input.input {
+  flex: 1;
+}
+
+table.words.chunks .c-word {
+  width: 24%;
+}
+
+table.words.chunks .c-en {
+  width: 26%;
+}
+
+table.words.chunks .c-ex {
+  width: 32%;
+}
+
+.cell-word .pattern {
+  margin-top: 2px;
+}
+
+.chip.link {
+  cursor: pointer;
+}
+
+.chip.link:hover {
+  border-color: var(--accent);
+}
+
+.situation-sm {
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.chunk-drawer .pattern {
+  font-size: 13.5px;
+}
+
+/* 弹窗里：整句找到的语块 */
+.chunks-found .found {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.chunks-found .found:first-of-type {
+  border-top: none;
+}

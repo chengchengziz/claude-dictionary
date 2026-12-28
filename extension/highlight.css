@@ -1,0 +1,28 @@
+/* 网页上正在学的语块 / 单词的下划线（CSS 自定义高亮，只作用于这两个名字，不影响网页本身的样式） */
+::highlight(cd-chunk) {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: rgba(88, 101, 242, 0.8);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  background-color: rgba(88, 101, 242, 0.08);
+}
+
+::highlight(cd-word) {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(88, 101, 242, 0.85);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::highlight(cd-chunk) {
+    text-decoration-color: rgba(150, 160, 255, 0.85);
+    background-color: rgba(150, 160, 255, 0.12);
+  }
+
+  ::highlight(cd-word) {
+    text-decoration-color: rgba(150, 160, 255, 0.9);
+  }
+}

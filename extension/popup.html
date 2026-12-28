@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>生词本</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" />
+      <div class="t">
+        <b>生词本</b>
+        <span id="status" class="status">正在连接…</span>
+      </div>
+    </header>
+
+    <section id="offline" hidden>
+      <p>没有连接到生词本桌面软件。请先打开它（开着时托盘里会有图标）。</p>
+      <div class="row">
+        <button id="launch" class="btn primary">打开生词本</button>
+        <button id="retry" class="btn">重新连接</button>
+      </div>
+      <p class="muted" id="pending-note" hidden></p>
+    </section>
+
+    <section id="online" hidden>
+      <div class="stats">
+        <div><b id="due">–</b><span>今天待复习</span></div>
+        <div><b id="total">–</b><span>生词</span></div>
+        <div><b id="streak">–</b><span>连续打卡</span></div>
+      </div>
+      <div class="row">
+        <button id="review" class="btn primary">开始复习</button>
+        <button id="open" class="btn">打开生词本</button>
+      </div>
+    </section>
+
+    <section>
+      <input id="q" class="input" placeholder="查单词，回车" autocomplete="off" spellcheck="false" />
+      <div id="result"></div>
+    </section>
+
+    <section class="settings">
+      <div class="label">划词方式</div>
+      <div class="seg" id="mode">
+        <button data-v="icon">先显示小图标</button>
+        <button data-v="direct">直接弹出释义</button>
+        <button data-v="off">关闭</button>
+      </div>
+      <label class="check"><input type="checkbox" id="aiExplain" /> 划词时用 AI 解释语境中的意思</label>
+      <label class="check"><input type="checkbox" id="highlight" /> 在网页上标出我正在学的词和语块</label>
+      <label class="check"><input type="checkbox" id="logEncounters" /> 把网页上又遇到它们的句子存为例句<span class="muted">（只存在你的电脑和你的 claude.ai 里；邮箱、银行、登录页不存）</span></label>
+      <label class="check"><input type="checkbox" id="autoSpeak" /> 查词时自动发音</label>
+      <label class="check"><input type="checkbox" id="ignoreEditable" /> 在输入框里选字时不弹出</label>
+      <label class="check"><input type="checkbox" id="blockSite" /> 在 <span id="host">本站</span> 停用</label>
+      <p class="muted">提示：浏览器自带的 PDF 阅读器里扩展无法工作，在 PDF 里选中文字后连按两次 Ctrl+C 即可查词。</p>
+    </section>
+    <script src="popup.js"></script>
+  </body>
+</html>
